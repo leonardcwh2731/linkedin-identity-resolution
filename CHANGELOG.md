@@ -17,17 +17,17 @@ a matching full name.
 ## 2026-09-19: Name gate before substituting a profile
 A re-run proposed replacing a contact's stored profile with the company's co-founder, who
 shared the contact's first name. Both verified on the company check. Added `names_agree`:
-the surname is the last token by position. An early version read the longest token and got
-compound names backwards.
+the surname is the last token by position. Early versions read the longest or the shortest
+token and got compound names wrong.
 
 ## 2026-09-19: Same person means same member id
-One profile can live under several URLs. Comparing slugs would have re-created hundreds of
-rows for no gain. The same-person test now uses the stable member id or username, and an
+One profile can live under several URLs. Comparing slugs would have re-created rows for no
+gain. The same-person test now uses the stable member id or username, and an
 alias is refreshed in place.
 
 ## 2026-09-19: Safe re-key order
-An earlier swap helper copied an allow-list of fields and silently dropped do-not-contact.
-It also deleted before repointing, which fails on the foreign key from the suggestion log.
+The older swap helper copies an allow-list of fields, which drops do-not-contact. It also
+deletes before repointing, which fails on the foreign key from the suggestion log.
 Re-key now copies the whole row, asserts protected fields, repoints children, and deletes
 last.
 
@@ -37,7 +37,7 @@ fallback that reads the correspondence and imports a contact only with full name
 and company, each quoted from real mail. Titles turned out to appear in mail only about 33%
 of the time, which is the main limit on recall.
 
-## 2026-06-10: Verification moved into the waterfall
+## 2026-06-12: Verification moved into the waterfall
 Discovery used to keep the first URL any source returned and verify later. A wrong early hit
 then blocked a right later one. Each stage's candidates (FindyMail reverse lookup, then
 Google search, then post author) are now verified on the spot and an unverified stage falls

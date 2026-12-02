@@ -1,4 +1,4 @@
-"""Claude (Sonnet) reading Serper results to find a parent or acquirer domain."""
+"""Claude (Haiku) reading Serper results to find a parent or acquirer domain."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ If this company was acquired or belongs to a parent company, return JSON
 class ClaudeParentResolver:
     """Implements ``parent_domain``. Uses ``ANTHROPIC_API_KEY``."""
 
-    def __init__(self, search, model: str = "claude-sonnet-4-6") -> None:
+    def __init__(self, search, model: str = "claude-haiku-4-5") -> None:
         import anthropic  # optional dependency
 
         self._client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])

@@ -23,7 +23,7 @@ after it stopped being used. A wrong match means the client emails a stranger.
   namesake, using the stable member id, never the URL.
 - Re-keys a contact safely, so do-not-contact flags and suggestion history survive.
 - Falls back to mining the correspondence when no profile exists, importing only identities
-  where name, title and company are each quoted from real mail.
+  where name, title and company are all found, each backed by a quote from real mail.
 
 ## How it works
 
@@ -31,26 +31,27 @@ after it stopped being used. A wrong match means the client emails a stranger.
 %%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
     E["Email<br/>address"] --> S1["Look up by<br/>email<br/>(FindyMail)"]
-    S1 --> V1{"Right<br/>person?"}
-    V1 -->|"no"| S2["Search name<br/>+ email<br/>(Serper)"]
-    S2 --> V2{"Right<br/>person?"}
-    V2 -->|"no"| S3["Search name<br/>+ company<br/>(Serper)"]
-    S3 --> V3{"Right<br/>person?"}
+    S1 --> V1{"Passes the<br/>3 checks?"}
+    V1 -->|"no"| S2["Email + name<br/>search<br/>(Serper)"]
+    S2 --> V2{"Passes the<br/>3 checks?"}
+    V2 -->|"no"| S3["Company +<br/>name search<br/>(Serper)"]
+    S3 --> V3{"Passes the<br/>3 checks?"}
     V3 -->|"no"| S4["Find a post<br/>they wrote<br/>(Serper)"]
-    S4 --> V4{"Right<br/>person?"}
+    S4 --> V4{"Passes the<br/>3 checks?"}
     V4 -->|"no"| M["Read their<br/>emails<br/>(Claude)"]
     V1 & V2 & V3 & V4 -->|"yes"| OK["Profile<br/>confirmed"]
+    V1 & V2 & V3 & V4 -.->|"runs"| G
     subgraph G["The 3 checks"]
       N{"Same<br/>name?"} --> C{"Same<br/>company?"} --> T{"There at<br/>that time?"}
     end
 ```
 
-1. **Shared inboxes** such as info@ or sales@ go straight to a person for review. They name nobody.
-2. **Four lookups, in order:** look up the address directly (FindyMail), search Google for the name plus the email (Serper), search for the name plus the company the email's domain belongs to (Serper), then search for a LinkedIn post the person wrote and read the author from it (Serper). Each profile found is fetched once (RapidAPI) and checked. The walk stops at the first profile that passes, not the first one found.
-3. **Same name?** The first name must match (exactly, as a known nickname, or by its first 5+ letters) and so must the surname, with letters like MBA removed.
+1. **Shared inboxes** such as info@ or sales@ name nobody, so the address alone can never pass the name check. In production such an address is confirmed only when the email header carries a matching full name. The demo simplifies this and marks shared inboxes "needs review" before any lookup.
+2. **Four lookups, in order:** look up the address directly (FindyMail), search Google for the email address, with the person's name from the email header when there is one (Serper), search for the name plus the company the email's domain belongs to (Serper), then search for a LinkedIn post the person wrote and read the author from it (Serper). Each profile found is fetched once (RapidAPI) and checked. The walk stops at the first profile that passes, not the first one found.
+3. **Same name?** Titles and letters like MBA are removed first. A name read from the address alone passes if the first name or the surname matches (exactly, as a known nickname, or by a shared start of 5+ letters). A full name from the email header must match on both first name and surname. The demo simplifies this and asks for both whenever the address splits into two names.
 4. **Same company?** The company behind the email address must appear somewhere in the person's work history. If not, Claude reads search results to find a parent company or buyer and the check is tried again. If the company's website is gone, the address itself is compared with the job history.
 5. **There at that time?** A profile is turned away only when every role at that company falls outside the months the address was really used (with 60 days of slack) and the profile shows another employer then.
-6. **Read their emails (Claude).** When no profile passes, Claude reads the email threads and proposes a name, job title and company, each with a quote. A field is kept only if its quote appears word for word in the emails.
+6. **Read their emails (Claude).** When no profile passes, Claude reads the email threads and proposes a name, job title and company, each with a quote. A field with no quote is dropped, and the name must be one the address itself carries. A contact is added only when all three fields survive. The demo checks the quotes more strictly: each must appear word for word in the emails.
 
 More detail in [docs/architecture.md](docs/architecture.md).
 
