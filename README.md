@@ -1,6 +1,6 @@
 # LinkedIn Identity Resolution: turn an email address into the right person's profile
 
-> Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/relationship-digest).
+> Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/veraops).
 
 ![CI](https://github.com/leonardcwh2731/linkedin-identity-resolution/actions/workflows/ci.yml/badge.svg)
 
