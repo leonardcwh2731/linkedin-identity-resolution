@@ -28,34 +28,29 @@ after it stopped being used. A wrong match means the client emails a stranger.
 ## How it works
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-    E["Email"] --> S1["FindyMail<br/>reverse lookup"] --> V1{"Verify"}
-    V1 -- no --> S2["Serper:<br/>name + email"] --> V2{"Verify"}
-    V2 -- no --> S3["Serper:<br/>name + company"] --> V3{"Verify"}
-    V3 -- no --> S4["Serper:<br/>post author"] --> V4{"Verify"}
-    V4 -- no --> M["Contact mining<br/>Gmail + Claude"]
-    V1 & V2 & V3 & V4 -- yes --> OK["Verified profile"]
-    subgraph G["Verify via RapidAPI"]
-      N["Name gate"] --> C["Company gate"] --> T["Tenure gate"]
+    E["Email<br/>address"] --> S1["Look up by<br/>email<br/>(FindyMail)"]
+    S1 --> V1{"Right<br/>person?"}
+    V1 -->|"no"| S2["Search name<br/>+ email<br/>(Serper)"]
+    S2 --> V2{"Right<br/>person?"}
+    V2 -->|"no"| S3["Search name<br/>+ company<br/>(Serper)"]
+    S3 --> V3{"Right<br/>person?"}
+    V3 -->|"no"| S4["Find a post<br/>they wrote<br/>(Serper)"]
+    S4 --> V4{"Right<br/>person?"}
+    V4 -->|"no"| M["Read their<br/>emails<br/>(Claude)"]
+    V1 & V2 & V3 & V4 -->|"yes"| OK["Profile<br/>confirmed"]
+    subgraph G["The 3 checks"]
+      N{"Same<br/>name?"} --> C{"Same<br/>company?"} --> T{"There at<br/>that time?"}
     end
 ```
 
-1. **Role mailboxes** (`info@`, `sales@`) go straight to review. They name no person.
-2. **Each stage** returns candidate URLs: FindyMail reverse email lookup (email to
-   LinkedIn profile), then Serper.dev Google search for `"<name>" <email> LinkedIn`, then a Serper
-   search on the name plus the company the domain resolves to, then a Serper search for a
-   LinkedIn post the person wrote (the author slug is read from the `/posts/<author>_...` URL).
-   Each candidate is canonicalised by slug, fetched once from the RapidAPI Professional
-   Network Data API and verified. The walk stops at the first verified candidate.
-3. **Name gate:** first name (exact, nickname, or a prefix of 5+ characters) and surname
-   (last token by position, credentials like MBA stripped) must both match.
-4. **Company gate:** RapidAPI get-company-by-domain resolves the email domain to a company
-   that must appear on any position. If not, Claude (Sonnet) reads Serper results to find a
-   parent or acquirer and the match is retried. If the domain is dead, match the domain root.
-5. **Tenure gate:** reject only when every role at that company falls outside the address's
-   usage window (60-day grace) and the profile shows another employer then.
-6. **No profile:** Claude reads the Gmail threads and proposes name, title and company with
-   quotes; code keeps a field only if its quote is found verbatim.
+1. **Shared inboxes** such as info@ or sales@ go straight to a person for review. They name nobody.
+2. **Four lookups, in order:** look up the address directly (FindyMail), search Google for the name plus the email (Serper), search for the name plus the company the email's domain belongs to (Serper), then search for a LinkedIn post the person wrote and read the author from it (Serper). Each profile found is fetched once (RapidAPI) and checked. The walk stops at the first profile that passes, not the first one found.
+3. **Same name?** The first name must match (exactly, as a known nickname, or by its first 5+ letters) and so must the surname, with letters like MBA removed.
+4. **Same company?** The company behind the email address must appear somewhere in the person's work history. If not, Claude reads search results to find a parent company or buyer and the check is tried again. If the company's website is gone, the address itself is compared with the job history.
+5. **There at that time?** A profile is turned away only when every role at that company falls outside the months the address was really used (with 60 days of slack) and the profile shows another employer then.
+6. **Read their emails (Claude).** When no profile passes, Claude reads the email threads and proposes a name, job title and company, each with a quote. A field is kept only if its quote appears word for word in the emails.
 
 More detail in [docs/architecture.md](docs/architecture.md).
 

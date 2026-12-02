@@ -3,48 +3,49 @@
 ## Flow
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart TD
-    E["Email address<br/>+ header name"] --> RM{"Role mailbox?"}
-    RM -- yes --> NR["Needs review"]
-    RM -- no --> S1["FindyMail<br/>reverse lookup"]
-    S1 --> V1{"Verify"}
-    V1 -- no --> S2["Serper:<br/>name + email"]
-    S2 --> V2{"Verify"}
-    V2 -- no --> S3["Serper:<br/>name + company"]
-    S3 --> V3{"Verify"}
-    V3 -- no --> S4["Serper:<br/>post author"]
-    S4 --> V4{"Verify"}
-    V1 & V2 & V3 & V4 -- yes --> OK["Verified profile"]
-    V4 -- no --> CM["Contact mining:<br/>Gmail + Claude"]
-    CM --> IMP{"Name, title,<br/>company quoted?"}
-    IMP -- yes --> MINED["Import without<br/>a profile"]
-    IMP -- no --> SKIP["Skip"]
+    E["Address +<br/>sender name"] --> RM{"Shared inbox<br/>like info@?"}
+    RM -->|"yes"| NR["Send to<br/>review"]
+    RM -->|"no"| S1["Look up by<br/>email<br/>(FindyMail)"]
+    S1 --> V1{"Right<br/>person?"}
+    V1 -->|"no"| S2["Search name<br/>+ email<br/>(Serper)"]
+    S2 --> V2{"Right<br/>person?"}
+    V2 -->|"no"| S3["Search name<br/>+ company<br/>(Serper)"]
+    S3 --> V3{"Right<br/>person?"}
+    V3 -->|"no"| S4["Find a post<br/>they wrote<br/>(Serper)"]
+    S4 --> V4{"Right<br/>person?"}
+    V1 & V2 & V3 & V4 -->|"yes"| OK["Profile<br/>confirmed"]
+    V4 -->|"no"| CM["Read their<br/>emails<br/>(Claude)"]
+    CM --> IMP{"Name, title,<br/>company in<br/>emails?"}
+    IMP -->|"yes"| MINED["Add without<br/>a profile"]
+    IMP -->|"no"| SKIP["Skip"]
 
-    subgraph G["Verify one candidate"]
+    subgraph G["The 3 checks"]
       direction LR
-      P["RapidAPI<br/>profile fetch"] --> G1["Name gate"] --> G2["Company gate"] --> G3["Tenure gate"]
+      P["Fetch the<br/>profile<br/>(RapidAPI)"] --> G1{"Same<br/>name?"} --> G2{"Same<br/>company?"} --> G3{"There at<br/>that time?"}
     end
 
-    OK --> SP{"Stored row with<br/>another URL?"}
-    SP -- same member id --> AL["Refresh URL<br/>in place"]
-    SP -- names agree --> RK["Safe re-key"]
-    SP -- names differ --> NS["Refuse:<br/>namesake"]
+    OK --> SP{"Saved before<br/>with another<br/>link?"}
+    SP -->|"same<br/>account"| AL["Update the<br/>link only"]
+    SP -->|"names<br/>match"| RK["Move history<br/>to the new<br/>profile"]
+    SP -->|"names<br/>differ"| NS["Refuse:<br/>different<br/>person"]
 ```
 
 ## Verification gates (`verify.py`)
 
 Run in order, cheapest and most decisive first.
 
-1. **Name gate** (`name_gate.py`). Claimed name = the header display name if it has two or
+1. **Same name?** (the name gate, `name_gate.py`). Claimed name = the header display name if it has two or
    more tokens, else the email local part. With two tokens, the first name must match (exact,
    known nickname, or a prefix of at least 5 characters) AND the surname must match. The
    surname is the last token by position, after stripping credentials like MBA or CPA. Role
    mailboxes (`info@`, `sales@`) go to review.
-2. **Company gate** (`company_match.py`). Resolve the email domain to a company and look for
+2. **Same company?** (the company gate, `company_match.py`). Resolve the email domain to a company and look for
    it on ANY position, current or past, using normalised containment. If that fails, resolve
    the parent or acquirer domain and try again. If that fails, match the raw domain root
    (dead domains). A company match alone only proves "someone at that company".
-3. **Tenure gate** (`tenure_gate.py`). Needs the address's real usage window from the
+3. **There at that time?** (the tenure gate, `tenure_gate.py`). Needs the address's real usage window from the
    mailbox. Rejects only when every role at the email's company falls outside the window
    (with a 60-day grace) AND another employer covers the last date the address was used.
    Missing dates or no alibi leave the candidate in place.
