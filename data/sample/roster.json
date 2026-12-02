@@ -1,37 +1,37 @@
 [
   {
-    "linkedin_url": "https://linkedin.com/in/brian-williams-x9/",
-    "full_name": "Brian Williams",
-    "work_email": "brian.williams@tidewater.example.com",
+    "linkedin_url": "https://linkedin.com/in/courtney-dixon-x9/",
+    "full_name": "Courtney Dixon",
+    "work_email": "courtney.dixon@tidewater.example.com",
     "job_title": "Producer"
   },
   {
-    "linkedin_url": "https://www.linkedin.com/in/brian-williams-x9?trk=public",
-    "full_name": "Brian Williams",
-    "work_email": "brian.williams@tidewater.example.com",
-    "previous_work_email": "bwilliams@cobaltworks.example.com",
+    "linkedin_url": "https://www.linkedin.com/in/courtney-dixon-x9?trk=public",
+    "full_name": "Courtney Dixon",
+    "work_email": "courtney.dixon@tidewater.example.com",
+    "previous_work_email": "cdixon@cobaltworks.example.com",
     "job_title": "Producer",
     "company": "Tidewater Creative",
     "tier": "B"
   },
   {
-    "linkedin_url": "https://www.linkedin.com/in/brian-williams-x9/en",
-    "full_name": "Brian Williams",
-    "work_email": "brian@orchard.example.com"
+    "linkedin_url": "https://www.linkedin.com/in/courtney-dixon-x9/en",
+    "full_name": "Courtney Dixon",
+    "work_email": "courtney@orchard.example.com"
   },
   {
-    "linkedin_url": "https://www.linkedin.com/in/breanna-cruz",
-    "full_name": "Breanna Cruz",
-    "work_email": "breanna.cruz@saltmarsh.example.com"
+    "linkedin_url": "https://www.linkedin.com/in/carlos-lamb",
+    "full_name": "Carlos Lamb",
+    "work_email": "carlos.lamb@saltmarsh.example.com"
   },
   {
-    "linkedin_url": "https://www.linkedin.com/in/emily-cherry",
-    "full_name": "Emily Cherry",
-    "work_email": "emily.cherry@saltmarsh.example.com"
+    "linkedin_url": "https://www.linkedin.com/in/elijah-king",
+    "full_name": "Elijah King",
+    "work_email": "elijah.king@saltmarsh.example.com"
   },
   {
-    "linkedin_url": "https://www.linkedin.com/in/richard-brown",
-    "full_name": "Richard Brown",
-    "work_email": "richard.brown@saltmarsh.example.com"
+    "linkedin_url": "https://www.linkedin.com/in/joseph-nguyen",
+    "full_name": "Joseph Nguyen",
+    "work_email": "joseph.nguyen@saltmarsh.example.com"
   }
 ]

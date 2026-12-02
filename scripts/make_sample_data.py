@@ -17,7 +17,7 @@ OUT = Path(__file__).resolve().parent.parent / "data" / "sample"
 CLIENT = "client@example.com"
 
 fake = Faker("en_US")
-Faker.seed(8823)
+Faker.seed(3307)
 
 
 def person() -> tuple:
