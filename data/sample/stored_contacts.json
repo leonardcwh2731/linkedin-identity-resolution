@@ -3,42 +3,42 @@
   "contacts": [
     {
       "row": {
-        "linkedin_url": "https://www.linkedin.com/in/demo-katie-murray-8a1f20",
-        "member_id": "m41070",
-        "username": "demo-katie-murray-8a1f20",
-        "full_name": "Katie Murray",
-        "work_email": "katie.murray@saltmarsh.example.com",
+        "linkedin_url": "https://www.linkedin.com/in/demo-lauren-myers-8a1f20",
+        "member_id": "m41077",
+        "username": "demo-lauren-myers-8a1f20",
+        "full_name": "Lauren Myers",
+        "work_email": "lauren.myers@saltmarsh.example.com",
         "do_not_contact": 0
       },
-      "candidate_url": "https://www.linkedin.com/in/demo-katie-murray-vanity",
+      "candidate_url": "https://www.linkedin.com/in/demo-lauren-myers-vanity",
       "case": "vanity alias of the same member"
     },
     {
       "row": {
-        "linkedin_url": "https://www.linkedin.com/in/demo-lauren-myers-stale",
+        "linkedin_url": "https://www.linkedin.com/in/demo-alicia-wang-stale",
         "member_id": "m40001",
-        "username": "demo-lauren-myers-stale",
-        "full_name": "Lauren Myers",
-        "work_email": "lauren.myers@northwind.example.com",
+        "username": "demo-alicia-wang-stale",
+        "full_name": "Alicia Wang",
+        "work_email": "alicia.wang@northwind.example.com",
         "do_not_contact": 1,
         "important": 1,
         "last_suggested_at": "2026-03-12",
         "tier": "A",
         "notes": "Client asked not to contact."
       },
-      "candidate_url": "https://www.linkedin.com/in/demo-lauren-myers-real",
+      "candidate_url": "https://www.linkedin.com/in/demo-alicia-wang-real",
       "case": "stale wrong profile, verified correction"
     },
     {
       "row": {
-        "linkedin_url": "https://www.linkedin.com/in/demo-alicia-wang-n7",
+        "linkedin_url": "https://www.linkedin.com/in/demo-lori-patel-n7",
         "member_id": "m40002",
-        "username": "demo-alicia-wang-n7",
-        "full_name": "Alicia Wang",
-        "work_email": "alicia@pinecone.example.com",
+        "username": "demo-lori-patel-n7",
+        "full_name": "Lori Patel",
+        "work_email": "lori@pinecone.example.com",
         "do_not_contact": 0
       },
-      "candidate_url": "https://www.linkedin.com/in/demo-alicia-patel",
+      "candidate_url": "https://www.linkedin.com/in/demo-lori-hunter",
       "case": "namesake proposed as a correction"
     }
   ]

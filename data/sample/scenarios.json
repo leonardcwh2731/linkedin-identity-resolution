@@ -20,13 +20,18 @@
     "case": "found only through a post author"
   },
   {
-    "email": "emily.hughes@meridianfilms.example.com",
+    "email": "emily.hughes@saltmarsh.example.com",
     "display_name": "Emily Hughes",
+    "case": "found by name + resolved company"
+  },
+  {
+    "email": "jason.thomas@meridianfilms.example.com",
+    "display_name": "Jason Thomas",
     "case": "acquired brand, parent on the profile"
   },
   {
-    "email": "jason.thomas@quillfeather.example.com",
-    "display_name": "Jason Thomas",
+    "email": "joshua.stewart@quillfeather.example.com",
+    "display_name": "Joshua Stewart",
     "case": "dead domain, matched on domain root"
   },
   {
@@ -35,22 +40,22 @@
     "case": "role mailbox"
   },
   {
-    "email": "joshua.stewart@cobaltworks.example.com",
-    "display_name": "Joshua Stewart",
+    "email": "noah.gonzalez@cobaltworks.example.com",
+    "display_name": "Noah Gonzalez",
     "case": "missing dates, candidate kept"
   },
   {
-    "email": "noah.gonzalez@orchard.example.com",
+    "email": "robert.ritter@orchard.example.com",
     "display_name": null,
     "case": "no profile, contact mining (complete)"
   },
   {
-    "email": "summer.davis@orchard.example.com",
+    "email": "sara.walter@orchard.example.com",
     "display_name": null,
     "case": "no profile, contact mining (no_title)"
   },
   {
-    "email": "sara.walter@orchard.example.com",
+    "email": "courtney.dixon@orchard.example.com",
     "display_name": null,
     "case": "no profile, contact mining (invented)"
   }

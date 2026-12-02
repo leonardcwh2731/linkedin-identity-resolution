@@ -114,10 +114,26 @@
     "aliases": []
   },
   {
-    "url": "https://www.linkedin.com/in/demo-emily-hughes",
+    "url": "https://www.linkedin.com/in/demo-emily-hughes-s5",
     "full_name": "Emily Hughes",
     "member_id": "m41042",
-    "username": "demo-emily-hughes",
+    "username": "demo-emily-hughes-s5",
+    "headline": "",
+    "positions": [
+      {
+        "company": "Saltmarsh Design",
+        "title": "Design Director",
+        "start": "2021-08-01",
+        "end": null
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "url": "https://www.linkedin.com/in/demo-jason-thomas",
+    "full_name": "Jason Thomas",
+    "member_id": "m41049",
+    "username": "demo-jason-thomas",
     "headline": "",
     "positions": [
       {
@@ -130,10 +146,10 @@
     "aliases": []
   },
   {
-    "url": "https://www.linkedin.com/in/demo-jason-thomas",
-    "full_name": "Jason Thomas",
-    "member_id": "m41049",
-    "username": "demo-jason-thomas",
+    "url": "https://www.linkedin.com/in/demo-joshua-stewart",
+    "full_name": "Joshua Stewart",
+    "member_id": "m41056",
+    "username": "demo-joshua-stewart",
     "headline": "",
     "positions": [
       {
@@ -152,10 +168,10 @@
     "aliases": []
   },
   {
-    "url": "https://www.linkedin.com/in/demo-joshua-stewart",
-    "full_name": "Joshua Stewart",
-    "member_id": "m41056",
-    "username": "demo-joshua-stewart",
+    "url": "https://www.linkedin.com/in/demo-noah-gonzalez",
+    "full_name": "Noah Gonzalez",
+    "member_id": "m41063",
+    "username": "demo-noah-gonzalez",
     "headline": "",
     "positions": [
       {
@@ -174,10 +190,10 @@
     "aliases": []
   },
   {
-    "url": "https://www.linkedin.com/in/demo-noah-ritter-i",
-    "full_name": "Noah Ritter",
-    "member_id": "m41063",
-    "username": "demo-noah-ritter-i",
+    "url": "https://www.linkedin.com/in/demo-robert-davis-i",
+    "full_name": "Robert Davis",
+    "member_id": "m41070",
+    "username": "demo-robert-davis-i",
     "headline": "",
     "positions": [
       {
@@ -190,10 +206,10 @@
     "aliases": []
   },
   {
-    "url": "https://www.linkedin.com/in/demo-katie-murray-vanity",
-    "full_name": "Katie Murray",
-    "member_id": "m41070",
-    "username": "demo-katie-murray-vanity",
+    "url": "https://www.linkedin.com/in/demo-lauren-myers-vanity",
+    "full_name": "Lauren Myers",
+    "member_id": "m41077",
+    "username": "demo-lauren-myers-vanity",
     "headline": "",
     "positions": [
       {
@@ -204,14 +220,14 @@
       }
     ],
     "aliases": [
-      "https://www.linkedin.com/in/demo-katie-murray-8a1f20"
+      "https://www.linkedin.com/in/demo-lauren-myers-8a1f20"
     ]
   },
   {
-    "url": "https://www.linkedin.com/in/demo-lauren-myers-real",
-    "full_name": "Lauren Myers",
-    "member_id": "m41077",
-    "username": "demo-lauren-myers-real",
+    "url": "https://www.linkedin.com/in/demo-alicia-wang-real",
+    "full_name": "Alicia Wang",
+    "member_id": "m41084",
+    "username": "demo-alicia-wang-real",
     "headline": "",
     "positions": [
       {
@@ -224,10 +240,10 @@
     "aliases": []
   },
   {
-    "url": "https://www.linkedin.com/in/demo-alicia-patel",
-    "full_name": "Alicia Patel",
-    "member_id": "m41084",
-    "username": "demo-alicia-patel",
+    "url": "https://www.linkedin.com/in/demo-lori-hunter",
+    "full_name": "Lori Hunter",
+    "member_id": "m41091",
+    "username": "demo-lori-hunter",
     "headline": "",
     "positions": [
       {

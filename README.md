@@ -47,7 +47,7 @@ flowchart LR
 4. **Company gate:** the email domain resolves to a company that must appear on any position.
    If not, try the parent or acquirer. If the domain is dead, match the domain root.
 5. **Tenure gate:** reject only when every role at that company falls outside the address's
-   usage window (60-day grace, example value) and the profile shows another employer then.
+   usage window (60-day grace) and the profile shows another employer then.
 6. **No profile:** mine the correspondence; keep a field only if its quote is found verbatim.
 
 More detail in [docs/architecture.md](docs/architecture.md).

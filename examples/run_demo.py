@@ -9,9 +9,9 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from identity_resolution.adapters import build_world
 from identity_resolution.dedupe import dedupe_rows
 from identity_resolution.mining import FixtureMiner, mine_contact
-from identity_resolution.providers import FixtureWorld
 from identity_resolution.same_person import ALIAS, SUBSTITUTE, classify_change
 from identity_resolution.store import ContactStore, RekeyError, make_pk
 from identity_resolution.verify import verify_candidate
@@ -29,8 +29,8 @@ def section(title: str) -> None:
 
 
 def main() -> None:
-    world = FixtureWorld(SAMPLE)
-    stages = build_stages(world, world)
+    world = build_world("mock", SAMPLE)  # "live" wires Prospeo, Serper, RapidAPI, Claude, Gmail
+    stages = build_stages(world, world, world)
     corr, miner = load("correspondence.json"), FixtureMiner(load("mined_answers.json"))
 
     section("1. Discovery waterfall (first candidate that VERIFIES wins)")

@@ -6,7 +6,7 @@ from identity_resolution.waterfall import build_stages, resolve
 
 def _run(sample_dir):
     world = FixtureWorld(sample_dir)
-    stages = build_stages(world, world)
+    stages = build_stages(world, world, world)
     scenarios = json.loads((sample_dir / "scenarios.json").read_text())
     return {
         s["case"]: resolve(s["email"], stages, world, world, mailbox=world,
@@ -17,7 +17,7 @@ def _run(sample_dir):
 
 def test_unverified_stage_falls_through_to_next(sample_dir):
     res = _run(sample_dir)["namesake co-founder at the same company"]
-    assert res.status == "verified" and res.stage == "profile_search"
+    assert res.status == "verified" and res.stage == "serper_email"
     assert res.attempts[0].verdict.status == "rejected"
 
 
@@ -30,7 +30,7 @@ def test_tenure_trap_resolves_to_the_earlier_person(sample_dir):
 
 def test_post_author_stage(sample_dir):
     res = _run(sample_dir)["found only through a post author"]
-    assert res.stage == "post_author" and res.status == "verified"
+    assert res.stage == "serper_post_author" and res.status == "verified"
 
 
 def test_role_mailbox_and_unresolved(sample_dir):

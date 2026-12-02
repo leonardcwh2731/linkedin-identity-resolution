@@ -99,7 +99,7 @@ def main() -> None:
         pos("Larkspur Labs", "Senior Producer", "2019-06-01", "2024-02-28"),
     ])
     reverse[email] = [cofounder["url"]]
-    search[f'"{f} {ln}" {email} linkedin'] = [
+    search[f'"{f} {ln}" {email} LinkedIn'] = [
         "https://jobs.example.com/listing/123", real["url"],
     ]
     mailbox[email] = ["2020-05-02", "2023-11-30"]
@@ -119,7 +119,7 @@ def main() -> None:
         pos("Bluebird Media Co", "Associate Producer", "2021-02-01", "2024-06-30"),
     ])
     reverse[email] = [later_hire["url"]]
-    search[f"{email} linkedin"] = [real["url"]]
+    search[f"{email} LinkedIn"] = [real["url"]]
     mailbox[email] = ["2024-01-08", "2024-03-21"]
     scenarios.append({"email": email, "display_name": None,
                       "case": "old address, later hire with the same first name"})
@@ -129,13 +129,23 @@ def main() -> None:
     email = f"{f[0]}{ln}@{dom('pinecone')}".lower()
     p = add_profile(f, ln, slug(f, ln, "d4"),
                     [pos("Pinecone Partners", "Strategy Lead", "2020-01-01")])
-    search[f'"{f} {ln}" {email} linkedin'] = ["https://news.example.com/pinecone-hires"]
-    search[f'"{f} {ln}" {dom("pinecone")} linkedin posts'] = [
+    search[f'"{f} {ln}" {email} LinkedIn'] = ["https://news.example.com/pinecone-hires"]
+    search[f'"{f} {ln}" site:linkedin.com/posts'] = [
         f"https://www.linkedin.com/posts/{slug(f, ln, 'd4')}_brand-launch-activity-7001",
     ]
     mailbox[email] = ["2022-04-04", "2025-01-15"]
     scenarios.append({"email": email, "display_name": f"{f} {ln}",
                       "case": "found only through a post author"})
+
+    # D2: email search misses; name + resolved company finds them
+    f, ln = person()
+    email = f"{f}.{ln}@{dom('saltmarsh')}".lower()
+    p = add_profile(f, ln, slug(f, ln, "s5"), [pos("Saltmarsh Design", "Design Director",
+                                                  "2021-08-01")])
+    search[f'"{f} {ln}" "Saltmarsh Design" LinkedIn'] = [p["url"]]
+    mailbox[email] = ["2022-01-10", "2025-06-30"]
+    scenarios.append({"email": email, "display_name": f"{f} {ln}",
+                      "case": "found by name + resolved company"})
 
     # E: acquired company; profile lists the parent, not the old brand
     f, ln = person()

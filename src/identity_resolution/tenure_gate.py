@@ -13,7 +13,7 @@ from typing import List, Optional, Tuple
 
 from identity_resolution.models import Position, UsageWindow
 
-GRACE_DAYS = 60  # example value
+GRACE_DAYS = 60  # production value
 
 
 def _overlaps(p: Position, window: UsageWindow, grace: timedelta) -> bool:

@@ -25,7 +25,7 @@ NICKNAMES = {
     "tony": "anthony", "chuck": "charles", "sandy": "alexandra",
 }
 
-MIN_PREFIX = 5  # example value: "chris" may stand for "christopher"
+MIN_PREFIX = 5  # production value: "chris" may stand for "christopher"
 
 
 def is_role_mailbox(email: str) -> bool:

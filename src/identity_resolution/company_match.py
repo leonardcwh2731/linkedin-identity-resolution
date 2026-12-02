@@ -15,7 +15,7 @@ from typing import Iterable, Optional, Tuple
 from identity_resolution.models import Position
 from identity_resolution.normalize import company_core, company_key, domain_root
 
-MIN_KEY = 3  # example value: shorter keys match too much
+MIN_KEY = 3  # production value: shorter keys match too much
 
 
 def names_overlap(a: str, b: str) -> bool:
@@ -24,7 +24,7 @@ def names_overlap(a: str, b: str) -> bool:
     if len(ka) >= MIN_KEY and len(kb) >= MIN_KEY and (ka in kb or kb in ka):
         return True
     ca, cb = company_core(a), company_core(b)
-    return len(ca) >= 4 and len(cb) >= 4 and (ca in cb or cb in ca)
+    return len(ca) >= 4 and len(cb) >= 4 and (ca in cb or cb in ca)  # production value: 4
 
 
 def find_position(company: str, positions: Iterable[Position]) -> Optional[Position]:

@@ -8,16 +8,16 @@
   "andrew@bluebird.example.com": [
     "https://www.linkedin.com/in/demo-andrew-pratt"
   ],
-  "emily.hughes@meridianfilms.example.com": [
-    "https://www.linkedin.com/in/demo-emily-hughes"
-  ],
-  "jason.thomas@quillfeather.example.com": [
+  "jason.thomas@meridianfilms.example.com": [
     "https://www.linkedin.com/in/demo-jason-thomas"
   ],
-  "joshua.stewart@cobaltworks.example.com": [
+  "joshua.stewart@quillfeather.example.com": [
     "https://www.linkedin.com/in/demo-joshua-stewart"
   ],
-  "noah.gonzalez@orchard.example.com": [
-    "https://www.linkedin.com/in/demo-noah-ritter-i"
+  "noah.gonzalez@cobaltworks.example.com": [
+    "https://www.linkedin.com/in/demo-noah-gonzalez"
+  ],
+  "robert.ritter@orchard.example.com": [
+    "https://www.linkedin.com/in/demo-robert-davis-i"
   ]
 }

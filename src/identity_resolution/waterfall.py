@@ -22,35 +22,59 @@ from identity_resolution.verify import verify_candidate
 Stage = Tuple[str, Callable[[str, Optional[str]], List[str]]]
 
 
+def _name_for(email: str, display_name: Optional[str]) -> str:
+    return " ".join(name_tokens(display_name)).title() or " ".join(
+        name_tokens(email.split("@")[0])).title()
+
+
 def search_query(email: str, display_name: Optional[str] = None) -> str:
-    """Query for the profile search stage: the header name (if any) plus the address."""
+    """Serper query for the email search stage: ``"<name>" <email> LinkedIn``."""
     name = " ".join(name_tokens(display_name)).title()
-    return f'"{name}" {email} linkedin' if name else f"{email} linkedin"
+    return f'"{name}" {email} LinkedIn' if name else f"{email} LinkedIn"
+
+
+def name_company_query(name: str, company: str) -> str:
+    """Serper query for the name + resolved-company stage."""
+    return f'"{name}" "{company}" LinkedIn'
 
 
 def post_query(email: str, display_name: Optional[str] = None) -> str:
-    """Query for the post-author stage: name plus company domain, restricted to posts."""
-    name = " ".join(name_tokens(display_name)).title() or email.split("@")[0]
-    return f'"{name}" {email_domain(email)} linkedin posts'
+    """Serper query for a LinkedIn post whose author is the person."""
+    return f'"{_name_for(email, display_name)}" site:linkedin.com/posts'
 
 
-def build_stages(reverse, search) -> List[Stage]:
-    """The default three stages, wired to the given adapters."""
+def build_stages(reverse, search, resolver=None) -> List[Stage]:
+    """The production stage order, wired to the given adapters.
+
+    1. Prospeo reverse email lookup (optionally enabled per account);
+    2. Serper search ``"<name>" <email> LinkedIn``;
+    3. Serper name + resolved-company search (only reached when stage 2 did not verify);
+    4. Serper search for a LinkedIn post authored by the person.
+    """
 
     def reverse_stage(email: str, display: Optional[str]) -> List[str]:
-        return reverse.lookup(email)
+        return reverse.lookup(email) if reverse is not None else []
 
-    def search_stage(email: str, display: Optional[str]) -> List[str]:
+    def email_search_stage(email: str, display: Optional[str]) -> List[str]:
         return [u for u in search.search(search_query(email, display)) if canonical_slug(u)]
+
+    def name_company_stage(email: str, display: Optional[str]) -> List[str]:
+        company = resolver.company_for_domain(email_domain(email)) if resolver else None
+        name = " ".join(name_tokens(display))
+        if not company or len(name.split()) < 2:
+            return []  # a bare first name plus a company is too weak to search on
+        urls = search.search(name_company_query(name.title(), company))
+        return [u for u in urls if canonical_slug(u)]
 
     def post_author_stage(email: str, display: Optional[str]) -> List[str]:
         slugs = [author_slug_from_post(u) for u in search.search(post_query(email, display))]
         return [f"https://www.linkedin.com/in/{s}" for s in slugs if s]
 
     return [
-        ("reverse_lookup", reverse_stage),
-        ("profile_search", search_stage),
-        ("post_author", post_author_stage),
+        ("prospeo_reverse", reverse_stage),
+        ("serper_email", email_search_stage),
+        ("serper_name_company", name_company_stage),
+        ("serper_post_author", post_author_stage),
     ]
 
 
