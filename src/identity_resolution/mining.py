@@ -122,6 +122,9 @@ def validate(email: str, raw: Dict[str, Dict[str, str]], messages: List[str]) ->
         if _squash(value) not in _squash(quote):
             out.dropped[name] = "value not inside its quote"
             continue
+        if name == "full_name" and len(value.split()) < 2:
+            out.dropped[name] = "first name only, not a full name"
+            continue
         out.fields[name] = MinedField(value, quote)
     return out
 

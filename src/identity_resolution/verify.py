@@ -40,4 +40,7 @@ def verify_candidate(
     if ok is False:
         return Verdict("rejected", f"tenure gate: {tenure_why}")
 
-    return Verdict("verified", f"{why}; {hit.company} via {method}", method=method)
+    note = f"{why}; {hit.company} via {method}"
+    if ok is None and window is not None:
+        note += f"; tenure unknown, kept ({tenure_why})"
+    return Verdict("verified", note, method=method)

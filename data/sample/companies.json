@@ -1,0 +1,17 @@
+{
+  "domains": {
+    "northwind.example.com": "Northwind Studio",
+    "larkspur.example.com": "Larkspur Labs",
+    "bluebird.example.com": "Bluebird Media Co",
+    "pinecone.example.com": "Pinecone Partners",
+    "meridianfilms.example.com": "Meridian Films Collective",
+    "harborvine.example.com": "Harbor & Vine",
+    "cobaltworks.example.com": "Cobalt Works",
+    "saltmarsh.example.com": "Saltmarsh Design",
+    "tidewater.example.com": "Tidewater Creative",
+    "orchard.example.com": "Orchard Lane Agency"
+  },
+  "parents": {
+    "meridianfilms.example.com": "harborvine.example.com"
+  }
+}

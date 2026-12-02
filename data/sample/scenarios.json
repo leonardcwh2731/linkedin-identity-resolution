@@ -1,0 +1,57 @@
+[
+  {
+    "email": "mary.sawyer@northwind.example.com",
+    "display_name": "Mary Sawyer",
+    "case": "clean match"
+  },
+  {
+    "email": "daniel.welch@larkspur.example.com",
+    "display_name": "Daniel Welch",
+    "case": "namesake co-founder at the same company"
+  },
+  {
+    "email": "scott@bluebird.example.com",
+    "display_name": null,
+    "case": "old address, later hire with the same first name"
+  },
+  {
+    "email": "ltorres@pinecone.example.com",
+    "display_name": "Luke Torres",
+    "case": "found only through a post author"
+  },
+  {
+    "email": "jacob.garcia@meridianfilms.example.com",
+    "display_name": "Jacob Garcia",
+    "case": "acquired brand, parent on the profile"
+  },
+  {
+    "email": "jacob.rose@quillfeather.example.com",
+    "display_name": "Jacob Rose",
+    "case": "dead domain, matched on domain root"
+  },
+  {
+    "email": "info@saltmarsh.example.com",
+    "display_name": "Saltmarsh Design",
+    "case": "role mailbox"
+  },
+  {
+    "email": "whitney.harris@cobaltworks.example.com",
+    "display_name": "Whitney Harris",
+    "case": "missing dates, candidate kept"
+  },
+  {
+    "email": "michelle.west@orchard.example.com",
+    "display_name": null,
+    "case": "no profile, contact mining (complete)"
+  },
+  {
+    "email": "morgan.jackson@orchard.example.com",
+    "display_name": null,
+    "case": "no profile, contact mining (no_title)"
+  },
+  {
+    "email": "frank.pennington@orchard.example.com",
+    "display_name": null,
+    "case": "no profile, contact mining (invented)"
+  }
+]
