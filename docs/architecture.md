@@ -6,21 +6,24 @@
 flowchart TD
     E[Email address + optional header name] --> RM{Role mailbox?}
     RM -- yes --> NR[Needs review]
-    RM -- no --> S1[Stage 1: reverse email lookup]
+    RM -- no --> S1[Prospeo reverse email lookup<br/>optional per account]
     S1 --> V{Verify candidate}
     V -- verified --> OK[Verified profile]
-    V -- rejected --> S2[Stage 2: profile search]
+    V -- rejected --> S2["Serper: name + email LinkedIn"]
     S2 --> V2{Verify candidate}
     V2 -- verified --> OK
-    V2 -- rejected --> S3[Stage 3: post-author extraction]
+    V2 -- rejected --> S2b["Serper: name + resolved company"]
+    S2b --> V2b{Verify candidate}
+    V2b -- verified --> OK
+    V2b -- rejected --> S3["Serper: LinkedIn post author"]
     S3 --> V3{Verify candidate}
     V3 -- verified --> OK
-    V3 -- rejected --> CM[Contact mining from correspondence]
+    V3 -- rejected --> CM[Contact mining: Gmail threads + Claude]
     CM --> IMP{Name + title + company, all quoted?}
     IMP -- yes --> MINED[Import without a profile]
     IMP -- no --> SKIP[Skip]
 
-    subgraph Verify one candidate
+    subgraph Verify one candidate - RapidAPI profile fetch
       direction LR
       G1[Name gate] --> G2[Company gate] --> G3[Tenure gate]
     end
@@ -83,7 +86,19 @@ adapter) proposes `full_name`, `job_title` and `company`, each with a quote. Cod
 quote appears verbatim in the correspondence and contains the value. Import only when all
 three survive.
 
-## Adapters (`providers.py`)
+## Adapters (`providers.py`, `adapters/`)
 
 `ReverseEmailLookup`, `WebSearch`, `ProfileFetcher`, `CompanyResolver` and `MailboxHistory`
-are Protocols. `FixtureWorld` implements all of them from `data/sample/` and counts calls.
+are Protocols. `FixtureWorld` implements all of them from `data/sample/` and is the default.
+`adapters.build_world("live")` wires the real tools, keys from environment variables only:
+
+| Module | Tool | Used for |
+|---|---|---|
+| `adapters/prospeo.py` | Prospeo `/enrich-person` | reverse email lookup, optionally enabled per account |
+| `adapters/serper.py` | Serper.dev | the three Google search stages, evidence for the parent fallback |
+| `adapters/rapidapi_linkedin.py` | RapidAPI Professional Network Data | profile fetch, company-by-domain |
+| `adapters/claude.py` | Claude Sonnet | parent / acquirer domain from Serper results |
+| `adapters/gmail.py` | Gmail REST | address usage window, thread text for mining |
+
+Tests check the real adapters' request shape through an injected transport; none touch the
+network. Production storage is Supabase Postgres; `store.py` uses SQLite.

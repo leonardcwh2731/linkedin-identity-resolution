@@ -8,8 +8,8 @@ import json
 import pytest
 
 from identity_resolution.adapters import build_world
+from identity_resolution.adapters import rapidapi_linkedin as rapi
 from identity_resolution.adapters.prospeo import ProspeoReverseLookup
-from identity_resolution.adapters.rapidapi_linkedin import HOST, RapidApiLinkedIn
 from identity_resolution.adapters.serper import ENDPOINT, SerperSearch
 
 
@@ -43,8 +43,8 @@ def test_rapidapi_profile_maps_positions():
              "position": [{"companyName": "Acme Studio", "title": "Lead",
                            "start": {"year": 2020, "month": 4}, "end": {"year": 0}}]}
     rec = Recorder(reply)
-    prof = RapidApiLinkedIn(api_key="k", transport=rec).fetch("https://www.linkedin.com/in/demo-a")
-    assert HOST in rec.calls[0][1] and rec.calls[0][2]["x-rapidapi-key"] == "k"
+    prof = rapi.RapidApiLinkedIn(api_key="k", transport=rec).fetch("https://www.linkedin.com/in/demo-a")
+    assert rapi.HOST in rec.calls[0][1] and rec.calls[0][2]["x-rapidapi-key"] == "k"
     assert prof.member_id == "m9" and prof.positions[0].start.isoformat() == "2020-04-01"
     assert prof.positions[0].end is None
 
