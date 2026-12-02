@@ -4,8 +4,8 @@
 
 **Choice:** every stage's candidates go through verification; an unverified candidate falls
 through to the next stage.
-**Trade-off:** more profile fetches per address (each costs an API call). In return, a
-confident wrong answer from an early, cheap source does not end the search.
+**Trade-off:** more RapidAPI profile fetches per address. In return, a confident wrong answer
+from the FindyMail reverse lookup does not end the search; the Serper stages still run.
 
 ## 2. A separate name gate, run before the company check
 

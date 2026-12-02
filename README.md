@@ -29,20 +29,20 @@ after it stopped being used. A wrong match means the client emails a stranger.
 
 ```mermaid
 flowchart LR
-    E[Email] --> S1[Prospeo reverse lookup<br/>optional per account] --> V1{Verify}
-    V1 -- no --> S2["Serper: name + email"] --> V2{Verify}
-    V2 -- no --> S3["Serper: name + resolved company"] --> V3{Verify}
-    V3 -- no --> S4["Serper: LinkedIn post author"] --> V4{Verify}
-    V4 -- no --> M[Contact mining<br/>Gmail + Claude]
-    V1 & V2 & V3 & V4 -- yes --> OK[Verified profile]
-    subgraph Verify["Verify: RapidAPI profile fetch"]
-      N[Name gate] --> C[Company gate] --> T[Tenure gate]
+    E["Email"] --> S1["FindyMail<br/>reverse lookup"] --> V1{"Verify"}
+    V1 -- no --> S2["Serper:<br/>name + email"] --> V2{"Verify"}
+    V2 -- no --> S3["Serper:<br/>name + company"] --> V3{"Verify"}
+    V3 -- no --> S4["Serper:<br/>post author"] --> V4{"Verify"}
+    V4 -- no --> M["Contact mining<br/>Gmail + Claude"]
+    V1 & V2 & V3 & V4 -- yes --> OK["Verified profile"]
+    subgraph G["Verify via RapidAPI"]
+      N["Name gate"] --> C["Company gate"] --> T["Tenure gate"]
     end
 ```
 
 1. **Role mailboxes** (`info@`, `sales@`) go straight to review. They name no person.
-2. **Each stage** returns candidate URLs: Prospeo reverse email lookup (optionally enabled per
-   account), then Serper.dev Google search for `"<name>" <email> LinkedIn`, then a Serper
+2. **Each stage** returns candidate URLs: FindyMail reverse email lookup (email to
+   LinkedIn profile), then Serper.dev Google search for `"<name>" <email> LinkedIn`, then a Serper
    search on the name plus the company the domain resolves to, then a Serper search for a
    LinkedIn post the person wrote (the author slug is read from the `/posts/<author>_...` URL).
    Each candidate is canonicalised by slug, fetched once from the RapidAPI Professional
@@ -81,12 +81,12 @@ Sample output (trimmed):
 
 ```
 todd.bryan@larkspur.example.com  [namesake co-founder at the same company]
-   prospeo_reverse: https://www.linkedin.com/in/demo-todd-gates -> rejected (name gate: surname differs (bryan vs gates))
+   findymail_reverse: https://www.linkedin.com/in/demo-todd-gates -> rejected (name gate: surname differs (bryan vs gates))
    serper_email: https://www.linkedin.com/in/demo-todd-bryan-b2 -> verified (first name and surname match; Larkspur Labs via domain_company)
    RESULT: VERIFIED  Todd Bryan via serper_email/domain_company
 
 andrew@bluebird.example.com  [old address, later hire with the same first name]
-   prospeo_reverse: https://www.linkedin.com/in/demo-andrew-pratt -> rejected (tenure gate: address last used 2024-03-21, when the profile shows Cobalt Works; role at Bluebird Media Co began 2025-11-01)
+   findymail_reverse: https://www.linkedin.com/in/demo-andrew-pratt -> rejected (tenure gate: address last used 2024-03-21, when the profile shows Cobalt Works; role at Bluebird Media Co began 2025-11-01)
    serper_email: https://www.linkedin.com/in/demo-andrew-fuentes-c3 -> verified (first name only (weak); Bluebird Media Co via domain_company)
    RESULT: VERIFIED  Andrew Fuentes via serper_email/domain_company
 
@@ -95,8 +95,8 @@ emily.hughes@saltmarsh.example.com  [found by name + resolved company]
    RESULT: VERIFIED  Emily Hughes via serper_name_company/domain_company
 
 jason.thomas@meridianfilms.example.com  [acquired brand, parent on the profile]
-   prospeo_reverse: https://www.linkedin.com/in/demo-jason-thomas -> verified (first name and surname match; Harbor & Vine via parent_company)
-   RESULT: VERIFIED  Jason Thomas via prospeo_reverse/parent_company
+   findymail_reverse: https://www.linkedin.com/in/demo-jason-thomas -> verified (first name and surname match; Harbor & Vine via parent_company)
+   RESULT: VERIFIED  Jason Thomas via findymail_reverse/parent_company
 
 === 4. Re-run on stored contacts: alias, correction or namesake ===
 
@@ -138,7 +138,7 @@ Run the tests with `pytest -q`.
 
 Python 3.9+, standard library only at runtime. Production tools, each behind a Protocol with a
 fixture mock (the default) and a real adapter in `src/identity_resolution/adapters/`:
-Prospeo (reverse email lookup, charged only on a match), Serper.dev (Google search), RapidAPI
+FindyMail (reverse email lookup), Serper.dev (Google search), RapidAPI
 Professional Network Data API (profiles and company-by-domain), Anthropic Claude (parent-company
 fallback, contact mining) and the Gmail REST API (address usage window, threads). Production
 storage is Supabase Postgres; this repo uses SQLite. pytest, ruff, gitleaks.

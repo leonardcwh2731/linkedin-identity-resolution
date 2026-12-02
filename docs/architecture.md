@@ -4,34 +4,31 @@
 
 ```mermaid
 flowchart TD
-    E[Email address + optional header name] --> RM{Role mailbox?}
-    RM -- yes --> NR[Needs review]
-    RM -- no --> S1[Prospeo reverse email lookup<br/>optional per account]
-    S1 --> V{Verify candidate}
-    V -- verified --> OK[Verified profile]
-    V -- rejected --> S2["Serper: name + email LinkedIn"]
-    S2 --> V2{Verify candidate}
-    V2 -- verified --> OK
-    V2 -- rejected --> S2b["Serper: name + resolved company"]
-    S2b --> V2b{Verify candidate}
-    V2b -- verified --> OK
-    V2b -- rejected --> S3["Serper: LinkedIn post author"]
-    S3 --> V3{Verify candidate}
-    V3 -- verified --> OK
-    V3 -- rejected --> CM[Contact mining: Gmail threads + Claude]
-    CM --> IMP{Name + title + company, all quoted?}
-    IMP -- yes --> MINED[Import without a profile]
-    IMP -- no --> SKIP[Skip]
+    E["Email address<br/>+ header name"] --> RM{"Role mailbox?"}
+    RM -- yes --> NR["Needs review"]
+    RM -- no --> S1["FindyMail<br/>reverse lookup"]
+    S1 --> V1{"Verify"}
+    V1 -- no --> S2["Serper:<br/>name + email"]
+    S2 --> V2{"Verify"}
+    V2 -- no --> S3["Serper:<br/>name + company"]
+    S3 --> V3{"Verify"}
+    V3 -- no --> S4["Serper:<br/>post author"]
+    S4 --> V4{"Verify"}
+    V1 & V2 & V3 & V4 -- yes --> OK["Verified profile"]
+    V4 -- no --> CM["Contact mining:<br/>Gmail + Claude"]
+    CM --> IMP{"Name, title,<br/>company quoted?"}
+    IMP -- yes --> MINED["Import without<br/>a profile"]
+    IMP -- no --> SKIP["Skip"]
 
-    subgraph Verify one candidate - RapidAPI profile fetch
+    subgraph G["Verify one candidate"]
       direction LR
-      G1[Name gate] --> G2[Company gate] --> G3[Tenure gate]
+      P["RapidAPI<br/>profile fetch"] --> G1["Name gate"] --> G2["Company gate"] --> G3["Tenure gate"]
     end
 
-    OK --> SP{Stored row exists with a different URL?}
-    SP -- same member id --> AL[Refresh URL in place]
-    SP -- different member, names agree --> RK[Safe re-key]
-    SP -- different member, names differ --> NS[Refuse: namesake]
+    OK --> SP{"Stored row with<br/>another URL?"}
+    SP -- same member id --> AL["Refresh URL<br/>in place"]
+    SP -- names agree --> RK["Safe re-key"]
+    SP -- names differ --> NS["Refuse:<br/>namesake"]
 ```
 
 ## Verification gates (`verify.py`)
@@ -53,6 +50,10 @@ Run in order, cheapest and most decisive first.
    Missing dates or no alibi leave the candidate in place.
 
 ## Waterfall (`waterfall.py`)
+
+Stage order: FindyMail reverse email lookup, then Serper `"<name>" <email> LinkedIn`, then
+Serper name + resolved company (reached only when the email search did not verify), then
+Serper search for a LinkedIn post the person wrote.
 
 Stages are `(name, finder)` pairs. Each finder returns candidate URLs. Every candidate is
 canonicalised by slug, fetched once, and verified. The first candidate that verifies ends the
@@ -94,8 +95,8 @@ are Protocols. `FixtureWorld` implements all of them from `data/sample/` and is 
 
 | Module | Tool | Used for |
 |---|---|---|
-| `adapters/prospeo.py` | Prospeo `/enrich-person` | reverse email lookup, optionally enabled per account |
-| `adapters/serper.py` | Serper.dev | the three Google search stages, evidence for the parent fallback |
+| `adapters/findymail.py` | FindyMail `/api/search/reverse-email` | stage 1: email to LinkedIn profile |
+| `adapters/serper.py` | Serper.dev | stages 2-4 (Google search), evidence for the parent fallback |
 | `adapters/rapidapi_linkedin.py` | RapidAPI Professional Network Data | profile fetch, company-by-domain |
 | `adapters/claude.py` | Claude Sonnet | parent / acquirer domain from Serper results |
 | `adapters/gmail.py` | Gmail REST | address usage window, thread text for mining |

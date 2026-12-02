@@ -39,5 +39,6 @@ of the time, which is the main limit on recall.
 
 ## 2026-06-10: Verification moved into the waterfall
 Discovery used to keep the first URL any source returned and verify later. A wrong early hit
-then blocked a right later one. Each stage's candidates are now verified on the spot and an
-unverified stage falls through.
+then blocked a right later one. Each stage's candidates (FindyMail reverse lookup, then
+Google search, then post author) are now verified on the spot and an unverified stage falls
+through.
