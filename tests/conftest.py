@@ -39,7 +39,7 @@ def d(s):
 
 def make_profile(name, *positions, member_id="m1", username="u1", url=None):
     return Profile(
-        url=url or f"https://www.linkedin.com/in/{username}",
+        url=url or f"https://www.linkedin.com/in/demo-{username}",
         full_name=name, member_id=member_id, username=username,
         positions=[Position(c, t, d(s), d(e)) for c, t, s, e in positions],
     )

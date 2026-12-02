@@ -45,7 +45,7 @@ def test_first_verified_candidate_stops_the_walk():
             self.asked = []
 
         def lookup(self, email):
-            return ["https://www.linkedin.com/in/a"]
+            return ["https://www.linkedin.com/in/demo-a"]
 
         def search(self, q):
             self.asked.append(q)

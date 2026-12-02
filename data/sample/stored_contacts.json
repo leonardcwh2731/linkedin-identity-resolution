@@ -3,21 +3,21 @@
   "contacts": [
     {
       "row": {
-        "linkedin_url": "https://www.linkedin.com/in/katie-murray-8a1f20",
+        "linkedin_url": "https://www.linkedin.com/in/demo-katie-murray-8a1f20",
         "member_id": "m41070",
-        "username": "katie-murray-8a1f20",
+        "username": "demo-katie-murray-8a1f20",
         "full_name": "Katie Murray",
         "work_email": "katie.murray@saltmarsh.example.com",
         "do_not_contact": 0
       },
-      "candidate_url": "https://www.linkedin.com/in/katie-murray-vanity",
+      "candidate_url": "https://www.linkedin.com/in/demo-katie-murray-vanity",
       "case": "vanity alias of the same member"
     },
     {
       "row": {
-        "linkedin_url": "https://www.linkedin.com/in/lauren-myers-stale",
+        "linkedin_url": "https://www.linkedin.com/in/demo-lauren-myers-stale",
         "member_id": "m40001",
-        "username": "lauren-myers-stale",
+        "username": "demo-lauren-myers-stale",
         "full_name": "Lauren Myers",
         "work_email": "lauren.myers@northwind.example.com",
         "do_not_contact": 1,
@@ -26,19 +26,19 @@
         "tier": "A",
         "notes": "Client asked not to contact."
       },
-      "candidate_url": "https://www.linkedin.com/in/lauren-myers-real",
+      "candidate_url": "https://www.linkedin.com/in/demo-lauren-myers-real",
       "case": "stale wrong profile, verified correction"
     },
     {
       "row": {
-        "linkedin_url": "https://www.linkedin.com/in/alicia-wang-n7",
+        "linkedin_url": "https://www.linkedin.com/in/demo-alicia-wang-n7",
         "member_id": "m40002",
-        "username": "alicia-wang-n7",
+        "username": "demo-alicia-wang-n7",
         "full_name": "Alicia Wang",
         "work_email": "alicia@pinecone.example.com",
         "do_not_contact": 0
       },
-      "candidate_url": "https://www.linkedin.com/in/alicia-patel",
+      "candidate_url": "https://www.linkedin.com/in/demo-alicia-patel",
       "case": "namesake proposed as a correction"
     }
   ]

@@ -15,7 +15,7 @@ CLIENT = "client@example.com"
 
 
 def stored(**kw):
-    row = {"linkedin_url": "https://www.linkedin.com/in/jo-park-1a", "member_id": "m1",
+    row = {"linkedin_url": "https://www.linkedin.com/in/demo-jo-park-1a", "member_id": "m1",
            "username": "jo-park-1a", "full_name": "Jo Park"}
     row.update(kw)
     return row
@@ -43,10 +43,10 @@ def test_no_stored_ids_is_inconclusive():
 
 def test_dedupe_keeps_richest_and_merges_emails():
     rows = [
-        {"linkedin_url": "https://linkedin.com/in/jo/", "work_email": "jo@a.example.com"},
-        {"linkedin_url": "https://www.linkedin.com/in/jo?x=1", "work_email": "jo@b.example.com",
-         "job_title": "Producer", "company": "Acme Studio"},
-        {"linkedin_url": "https://www.linkedin.com/in/other", "work_email": "o@a.example.com"},
+        {"linkedin_url": "https://linkedin.com/in/demo-jo/", "work_email": "jo@a.example.com"},
+        {"linkedin_url": "https://www.linkedin.com/in/demo-jo?x=1",
+         "work_email": "jo@b.example.com", "job_title": "Producer", "company": "Acme Studio"},
+        {"linkedin_url": "https://www.linkedin.com/in/demo-other", "work_email": "o@a.example.com"},
     ]
     kept, removed = dedupe_rows(rows)
     assert len(kept) == 2 and len(removed) == 1
@@ -56,7 +56,7 @@ def test_dedupe_keeps_richest_and_merges_emails():
 
 
 def _seed(db, **extra):
-    url = "https://www.linkedin.com/in/jo-old"
+    url = "https://www.linkedin.com/in/demo-jo-old"
     pk = make_pk(url, CLIENT)
     db.insert({"pk": pk, "client": CLIENT, "linkedin_url": url, "member_id": "m1",
                "full_name": "Jo Park", "do_not_contact": 1, "important": 1,

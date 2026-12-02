@@ -74,27 +74,27 @@ Sample output (trimmed):
 
 ```
 todd.bryan@larkspur.example.com  [namesake co-founder at the same company]
-   reverse_lookup: https://www.linkedin.com/in/todd-gates -> rejected (name gate: surname differs (bryan vs gates))
-   profile_search: https://www.linkedin.com/in/todd-bryan-b2 -> verified (first name and surname match; Larkspur Labs via domain_company)
+   reverse_lookup: https://www.linkedin.com/in/demo-todd-gates -> rejected (name gate: surname differs (bryan vs gates))
+   profile_search: https://www.linkedin.com/in/demo-todd-bryan-b2 -> verified (first name and surname match; Larkspur Labs via domain_company)
    RESULT: VERIFIED  Todd Bryan via profile_search/domain_company
 
 andrew@bluebird.example.com  [old address, later hire with the same first name]
-   reverse_lookup: https://www.linkedin.com/in/andrew-pratt -> rejected (tenure gate: address last used 2024-03-21, when the profile shows Cobalt Works; role at Bluebird Media Co began 2025-11-01)
-   profile_search: https://www.linkedin.com/in/andrew-fuentes-c3 -> verified (first name only (weak); Bluebird Media Co via domain_company)
+   reverse_lookup: https://www.linkedin.com/in/demo-andrew-pratt -> rejected (tenure gate: address last used 2024-03-21, when the profile shows Cobalt Works; role at Bluebird Media Co began 2025-11-01)
+   profile_search: https://www.linkedin.com/in/demo-andrew-fuentes-c3 -> verified (first name only (weak); Bluebird Media Co via domain_company)
    RESULT: VERIFIED  Andrew Fuentes via profile_search/domain_company
 
 emily.hughes@meridianfilms.example.com  [acquired brand, parent on the profile]
-   reverse_lookup: https://www.linkedin.com/in/emily-hughes -> verified (first name and surname match; Harbor & Vine via parent_company)
+   reverse_lookup: https://www.linkedin.com/in/demo-emily-hughes -> verified (first name and surname match; Harbor & Vine via parent_company)
    RESULT: VERIFIED  Emily Hughes via reverse_lookup/parent_company
 
 === 4. Re-run on stored contacts: alias, correction or namesake ===
 
 Lauren Myers  [stale wrong profile, verified correction]
-   candidate https://www.linkedin.com/in/lauren-myers-real -> substitute: different member, verified, one name contains the other
+   candidate https://www.linkedin.com/in/demo-lauren-myers-real -> substitute: different member, verified, one name contains the other
    re-keyed. do_not_contact=1 important=1 tier=A suggestions=1 old row gone=True
 
 Alicia Wang  [namesake proposed as a correction]
-   candidate https://www.linkedin.com/in/alicia-patel -> namesake_not_a_correction: verified at the same company but a different person: surnames differ (wang vs patel)
+   candidate https://www.linkedin.com/in/demo-alicia-patel -> namesake_not_a_correction: verified at the same company but a different person: surnames differ (wang vs patel)
    left unchanged
 
 === Demo summary (synthetic data) ===

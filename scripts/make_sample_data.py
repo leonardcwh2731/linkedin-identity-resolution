@@ -33,7 +33,8 @@ _used: set = set()
 
 
 def slug(first: str, last: str, suffix: str = "") -> str:
-    base = re.sub(r"[^a-z0-9]+", "-", f"{first} {last}".lower()).strip("-")
+    # "demo-" prefix: these slugs must never point at a real profile.
+    base = "demo-" + re.sub(r"[^a-z0-9]+", "-", f"{first} {last}".lower()).strip("-")
     return f"{base}-{suffix}" if suffix else base
 
 
