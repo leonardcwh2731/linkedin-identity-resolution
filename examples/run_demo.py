@@ -29,7 +29,7 @@ def section(title: str) -> None:
 
 
 def main() -> None:
-    world = build_world("mock", SAMPLE)  # "live" wires Prospeo, Serper, RapidAPI, Claude, Gmail
+    world = build_world("mock", SAMPLE)  # "live" wires FindyMail, Serper, RapidAPI, Claude, Gmail
     stages = build_stages(world, world, world)
     corr, miner = load("correspondence.json"), FixtureMiner(load("mined_answers.json"))
 

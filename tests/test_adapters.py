@@ -9,7 +9,7 @@ import pytest
 
 from identity_resolution.adapters import build_world
 from identity_resolution.adapters import rapidapi_linkedin as rapi
-from identity_resolution.adapters.prospeo import ProspeoReverseLookup
+from identity_resolution.adapters.findymail import FindyMailReverseLookup
 from identity_resolution.adapters.serper import ENDPOINT, SerperSearch
 
 
@@ -30,12 +30,15 @@ def test_serper_request_shape_and_links():
     assert body["q"].endswith("LinkedIn") and out == ["https://www.linkedin.com/in/demo-a"]
 
 
-def test_prospeo_reads_person_linkedin_url():
-    rec = Recorder({"person": {"linkedin_url": "https://www.linkedin.com/in/demo-a"}})
-    out = ProspeoReverseLookup(api_key="k", transport=rec).lookup("jo@acme.example.com")
-    assert rec.calls[0][3]["data"] == {"email": "jo@acme.example.com"}
+def test_findymail_reverse_lookup_reads_linkedin_url():
+    rec = Recorder({"contact": {"linkedin_url": "https://www.linkedin.com/in/demo-a"}})
+    out = FindyMailReverseLookup(api_key="k", transport=rec).lookup("jo@acme.example.com")
+    method, url, headers, body = rec.calls[0]
+    assert method == "POST" and url.endswith("/search/reverse-email")
+    assert headers["Authorization"] == "Bearer k" and body == {"email": "jo@acme.example.com"}
     assert out == ["https://www.linkedin.com/in/demo-a"]
-    assert ProspeoReverseLookup(api_key="k", transport=Recorder({})).lookup("x@y.example.com") == []
+    miss = FindyMailReverseLookup(api_key="k", transport=Recorder({}))
+    assert miss.lookup("x@y.example.com") == []
 
 
 def test_rapidapi_profile_maps_positions():
@@ -50,7 +53,7 @@ def test_rapidapi_profile_maps_positions():
 
 
 def test_live_mode_needs_keys_and_mock_is_default(monkeypatch, sample_dir):
-    for k in ("SERPER_API_KEY", "RAPIDAPI_KEY", "PROSPEO_API_KEY", "ANTHROPIC_API_KEY"):
+    for k in ("SERPER_API_KEY", "RAPIDAPI_KEY", "FINDYMAIL_API_KEY", "ANTHROPIC_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     assert build_world("mock", sample_dir).lookup("nobody@example.com") == []
     with pytest.raises((RuntimeError, KeyError, ImportError)):

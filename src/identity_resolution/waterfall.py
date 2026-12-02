@@ -46,7 +46,7 @@ def post_query(email: str, display_name: Optional[str] = None) -> str:
 def build_stages(reverse, search, resolver=None) -> List[Stage]:
     """The production stage order, wired to the given adapters.
 
-    1. Prospeo reverse email lookup (optionally enabled per account);
+    1. FindyMail reverse email lookup;
     2. Serper search ``"<name>" <email> LinkedIn``;
     3. Serper name + resolved-company search (only reached when stage 2 did not verify);
     4. Serper search for a LinkedIn post authored by the person.
@@ -71,7 +71,7 @@ def build_stages(reverse, search, resolver=None) -> List[Stage]:
         return [f"https://www.linkedin.com/in/{s}" for s in slugs if s]
 
     return [
-        ("prospeo_reverse", reverse_stage),
+        ("findymail_reverse", reverse_stage),
         ("serper_email", email_search_stage),
         ("serper_name_company", name_company_stage),
         ("serper_post_author", post_author_stage),
