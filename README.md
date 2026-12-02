@@ -28,7 +28,7 @@ after it stopped being used. A wrong match means the client emails a stranger.
 ## How it works
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
     E["Email<br/>address"] --> S1["Look up by<br/>email<br/>(FindyMail)"]
     S1 --> V1{"Right<br/>person?"}

@@ -3,7 +3,7 @@
 ## Flow
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart TD
     E["Address +<br/>sender name"] --> RM{"Shared inbox<br/>like info@?"}
     RM -->|"yes"| NR["Send to<br/>review"]
