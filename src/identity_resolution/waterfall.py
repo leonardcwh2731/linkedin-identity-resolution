@@ -79,7 +79,8 @@ def resolve(
             seen.add(slug)
             profile = fetcher.fetch(canonical_url(raw_url))
             if profile is None:
-                result.attempts.append(Attempt(stage_name, raw_url, Verdict("rejected", "no profile")))
+                missing = Verdict("rejected", "no profile")
+                result.attempts.append(Attempt(stage_name, raw_url, missing))
                 continue
             verdict = verify_candidate(
                 profile, email, resolver, display_name=display_name, window=window

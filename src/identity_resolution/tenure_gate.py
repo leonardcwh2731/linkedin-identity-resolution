@@ -23,7 +23,9 @@ def _overlaps(p: Position, window: UsageWindow, grace: timedelta) -> bool:
     return starts_in_time and ends_in_time
 
 
-def _employer_on(day: date, positions: List[Position], exclude: List[Position]) -> Optional[Position]:
+def _employer_on(
+    day: date, positions: List[Position], exclude: List[Position]
+) -> Optional[Position]:
     for p in positions:
         if p in exclude or p.start is None:
             continue

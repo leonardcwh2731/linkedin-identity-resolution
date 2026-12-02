@@ -109,7 +109,8 @@ def main() -> None:
     total = sum(outcomes.values())
     print(f"addresses: {total} | verified: {outcomes['verified']} | "
           f"needs review: {outcomes['needs_review']} | unresolved: {outcomes['unresolved']}")
-    print("wrong candidates rejected: " + ", ".join(f"{k} {v}" for k, v in sorted(rejected_by.items())))
+    gates = ", ".join(f"{k} {v}" for k, v in sorted(rejected_by.items()))
+    print(f"wrong candidates rejected: {gates}")
     print(f"mined contacts imported: {imported} of {len(unresolved)}")
     print(f"API calls (mock): {dict(world.calls)}")
 

@@ -79,7 +79,8 @@ class FixtureWorld:
         companies = load("companies.json")
         self._domains: Dict[str, str] = companies["domains"]
         self._parents: Dict[str, str] = companies["parents"]
-        self._windows = {k: UsageWindow(_d(v[0]), _d(v[1])) for k, v in load("mailbox.json").items()}
+        windows = load("mailbox.json")
+        self._windows = {k: UsageWindow(_d(v[0]), _d(v[1])) for k, v in windows.items()}
         self.calls: Dict[str, int] = {"reverse": 0, "search": 0, "profile": 0, "company": 0}
 
     def lookup(self, email: str) -> List[str]:

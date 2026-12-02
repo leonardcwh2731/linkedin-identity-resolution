@@ -87,5 +87,8 @@ def email_local(email: str) -> str:
 
 
 def domain_root(domain: str) -> str:
-    """First label of a domain, alphanumerics only: ``"northwind.example.com"`` -> ``"northwind"``."""
+    """First label of a domain, alphanumerics only.
+
+    ``"northwind.example.com"`` -> ``"northwind"``.
+    """
     return re.sub(r"[^a-z0-9]", "", (domain or "").split(".")[0].lower())

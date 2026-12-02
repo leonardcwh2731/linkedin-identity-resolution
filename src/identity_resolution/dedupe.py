@@ -50,7 +50,7 @@ def dedupe_rows(rows: List[dict]) -> Tuple[List[dict], List[dict]]:
         losers = [r for r in group if r is not winner]
         if losers:
             merged = dict(winner)
-            taken = {str(merged.get(f) or "").lower() for f in ("work_email", "previous_work_email")}
+            taken = {str(merged.get(f) or "").lower() for f in EMAIL_FIELDS[:2]}
             pool = [e for r in [winner, *losers] for e in _emails(r)]
             extra = [e for e in dict.fromkeys(pool) if e not in taken]
             merged["alternate_email"] = ", ".join(extra) or None
